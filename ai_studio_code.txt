@@ -1,0 +1,73 @@
+  {/* Vertical Full-Screen Snap Feed */}
+  <div className="flex-1 overflow-y-scroll snap-y snap-mandatory">
+    {SAMPLE_FEED.map((video) => (
+      <div
+        key={video.id}
+        className="relative h-full w-full snap-start flex items-center justify-center bg-black"
+        onContextMenu={(e) => e.preventDefault()} // Disables right-click save
+      >
+        {/* Video Element with Download Disabled */}
+        <video
+          className="h-full w-full object-cover"
+          controlsList="nodownload nofullscreen noremoteplayback"
+          disablePictureInPicture
+          loop
+          playsInline
+          muted
+          autoPlay
+          poster="/video-placeholder.jpg"
+        />
+
+        {/* Right Action Bar */}
+        <div className="absolute right-3 bottom-20 flex flex-col items-center gap-5">
+          <button className="flex flex-col items-center">
+            <Heart className="w-7 h-7 text-white hover:text-rose-500" />
+            <span className="text-xs mt-1">{video.likes}</span>
+          </button>
+          <button className="flex flex-col items-center">
+            <MessageCircle className="w-7 h-7 text-white" />
+            <span className="text-xs mt-1">84</span>
+          </button>
+          <button className="flex flex-col items-center">
+            <Share2 className="w-7 h-7 text-white" />
+            <span className="text-xs mt-1">Share</span>
+          </button>
+        </div>
+
+        {/* Bottom Creator Info */}
+        <div className="absolute left-3 bottom-6 right-16">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="font-bold text-sm">{video.creator}</span>
+            <button className="px-2.5 py-0.5 text-xs bg-rose-600 rounded-md font-semibold">
+              Follow
+            </button>
+          </div>
+          <p className="text-sm text-neutral-200 line-clamp-2">{video.title}</p>
+          <span className="text-xs text-neutral-400">{video.views} views • {video.category}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {/* Bottom 5-Tab Navigation */}
+  <nav className="flex justify-around items-center py-2.5 bg-neutral-950 border-t border-neutral-800">
+    {[
+      { name: "Home", icon: Home },
+      { name: "Explore", icon: Compass },
+      { name: "Upload", icon: PlusSquare },
+      { name: "Notifications", icon: Bell },
+      { name: "Profile", icon: User },
+    ].map(({ name, icon: Icon }) => (
+      <button
+        key={name}
+        onClick={() => setActiveTab(name)}
+        className={`flex flex-col items-center text-xs ${
+          activeTab === name ? "text-rose-500" : "text-neutral-400"
+        }`}
+      >
+        <Icon className="w-6 h-6 mb-0.5" />
+        <span>{name}</span>
+      </button>
+    ))}
+  </nav>
+</div>
